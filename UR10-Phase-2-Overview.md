@@ -34,21 +34,25 @@ This member focuses on constructing the environment the robot needs to understan
 
 # **Team Member 2: The Interaction Engineer (Frontend ↔ ROS Bridge)**
 
-This member owns everything related to the user interface and communication with ROS.
+This member owns everything related to the **Qt-based User Interface** and direct communication with the ROS middleware.
 
 ### **Responsibilities**
-- Implement point selection using Three.js raycasting on the 3D object model.
-- Compute **local object-frame coordinates** for clicked points using inverse transforms.
-- Publish clicked points to ROS via rosbridge (`/web_selected_point_local`).
-- Provide UI tools for:
-  - Connecting to ROS
-  - Selecting points
-  - Deleting points
-  - Executing trajectories
-- Implement state feedback and error/status messages in the UI.
+- **Object Visualization**
+  - Subscribe to the object topic (e.g., `/object_marker` or `/detected_mesh`) to receive and render the 3D geometry within the Qt viewport.
+- **Point Selection**
+  - Implement raycasting within the 3D scene (Qt 3D/OpenGL) to detect user clicks on the model surface.
+- **Coordinate Transformation**
+  - Compute **local object-frame coordinates** for selected points by applying inverse transformations from the camera/world frame.
+- **ROS Communication**
+  - Publish selected points to ROS via a native publisher (e.g., `/gui_selected_point_local`).
+  - Manage service calls for system triggers.
+- **UI Controls & Feedback**
+  - Provide widgets for interaction: **Select Mode**, **Clear Points**, and **Execute Trajectory**.
+  - Display real-time state feedback, logs, and error status in the application status bar.
 
-**Relevant Files**:
-- `index.html` (Three.js, rosbridge integration)
+**Relevant Files**
+- `main.cpp` / `mainwindow.cpp` / `mainwindow.h` (Main GUI logic and layout)
+- `object_publisher_node` (Object publisher)
 
 ---
 
